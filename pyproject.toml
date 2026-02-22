@@ -1,0 +1,53 @@
+[project]
+name = "steno"
+version = "0.1.0"
+description = "Simple audio transcription with pluggable backends"
+readme = "README.md"
+license = "BSD-2-Clause"
+requires-python = ">=3.11"
+authors = [
+    { name = "Free Law Project" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0.0"]
+parakeet = ["nemo_toolkit[asr]>=2.0.0"]
+all = ["steno[whisper]", "steno[parakeet]"]
+dev = [
+    "steno[all]",
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+steno = "steno._cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
